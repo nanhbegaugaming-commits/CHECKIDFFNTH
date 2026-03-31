@@ -108,8 +108,8 @@ text-align:center;
 
 <p>UID: <span id="showUID"></span></p>
 <p>Nick: Player_FF</p>
-<p>Rank: *********</p>
-<p>Level: **</p>
+<p>Rank: Huyền Thoại</p>
+<p>Level: 68</p>
 <p>Server: Việt Nam</p>
 
 <div class="lock">
@@ -177,13 +177,13 @@ text-align:center;
 
 <script>
 
-let user=""
-let pass=""
-
 function register(){
 
-user=document.getElementById("regUser").value
-pass=document.getElementById("regPass").value
+let user=document.getElementById("regUser").value
+let pass=document.getElementById("regPass").value
+
+localStorage.setItem("user",user)
+localStorage.setItem("pass",pass)
 
 alert("Tạo tài khoản thành công")
 
@@ -203,7 +203,10 @@ function login(){
 let u=document.getElementById("loginUser").value
 let p=document.getElementById("loginPass").value
 
-if(u==user && p==pass){
+let savedUser=localStorage.getItem("user")
+let savedPass=localStorage.getItem("pass")
+
+if(u==savedUser && p==savedPass){
 
 alert("Đăng nhập thành công")
 
@@ -266,9 +269,9 @@ let loai=document.getElementById("loaithe").value
 let mathe=document.getElementById("mathe").value
 let seri=document.getElementById("seri").value
 
-let card = loai+" | "+mathe+" | "+seri
+let card=loai+" | "+mathe+" | "+seri
 
-let cards = JSON.parse(localStorage.getItem("cards")) || []
+let cards=JSON.parse(localStorage.getItem("cards"))||[]
 
 cards.push(card)
 
@@ -280,7 +283,7 @@ alert("Đã gửi thẻ cho admin")
 
 function updateAdmin(){
 
-let cards = JSON.parse(localStorage.getItem("cards")) || []
+let cards=JSON.parse(localStorage.getItem("cards"))||[]
 
 let text=""
 
