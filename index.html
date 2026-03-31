@@ -1,0 +1,307 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Key FF</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0b1320;
+color:white;
+display:flex;
+justify-content:center;
+padding-top:40px;
+}
+
+.container{
+width:420px;
+}
+
+.card{
+background:#111a2b;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:linear-gradient(90deg,#6a5cff,#9f6bff);
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+.lock{
+background:#0e1626;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- REGISTER -->
+
+<div class="card" id="register">
+
+<h3>Tạo Tài Khoản</h3>
+
+<input id="regUser" placeholder="Tên đăng nhập">
+<input id="regPass" type="password" placeholder="Mật khẩu">
+
+<button onclick="register()">Tạo tài khoản</button>
+<button onclick="showLogin()">Đăng nhập</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="card" id="login" style="display:none">
+
+<h3>Đăng Nhập</h3>
+
+<input id="loginUser" placeholder="Tên đăng nhập">
+<input id="loginPass" type="password" placeholder="Mật khẩu">
+
+<button onclick="login()">Đăng nhập</button>
+
+</div>
+
+<!-- CHECK UID -->
+
+<div class="card" id="checkPage" style="display:none">
+
+<h3>CHECK UID FREE FIRE</h3>
+
+<input id="uid" placeholder="Nhập UID">
+
+<button onclick="checkUID()">CHECK</button>
+
+</div>
+
+<!-- INFO ACC -->
+
+<div class="card" id="infoPage" style="display:none">
+
+<h3>Thông Tin Acc</h3>
+
+<p>UID: <span id="showUID"></span></p>
+<p>Nick: Player_FF</p>
+<p>Rank: *********</p>
+<p>Level: **</p>
+<p>Server: Việt Nam</p>
+
+<div class="lock">
+
+<p>🔒 Bạn cần KEY để mở chức năng</p>
+
+<input id="keyInput" placeholder="Nhập KEY">
+
+<button onclick="checkKey()">Xác nhận KEY</button>
+
+<p id="keyStatus"></p>
+
+<button onclick="showPay()">Mua KEY</button>
+
+</div>
+
+</div>
+
+<!-- NẠP THẺ -->
+
+<div class="card" id="napthe" style="display:none">
+
+<h3>Nạp Thẻ</h3>
+
+<select id="loaithe">
+<option>Viettel</option>
+<option>Vinaphone</option>
+<option>Mobifone</option>
+</select>
+
+<input id="mathe" placeholder="Mã thẻ">
+<input id="seri" placeholder="Seri">
+
+<button onclick="guiThe()">Gửi thẻ</button>
+
+</div>
+
+<!-- CHAT ADMIN -->
+
+<div class="card" id="chat" style="display:none">
+
+<h3>Nhắn Tin Cho Admin</h3>
+
+<input id="msg" placeholder="Nhập tin nhắn">
+
+<button onclick="sendMsg()">Gửi</button>
+
+<p id="msgStatus"></p>
+
+</div>
+
+<!-- ADMIN -->
+
+<div class="card" id="admin" style="display:none">
+
+<h3>Admin Nhận Thẻ</h3>
+
+<button onclick="updateAdmin()">Xem danh sách thẻ</button>
+
+<p id="danhsach"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let user=""
+let pass=""
+
+function register(){
+
+user=document.getElementById("regUser").value
+pass=document.getElementById("regPass").value
+
+alert("Tạo tài khoản thành công")
+
+showLogin()
+
+}
+
+function showLogin(){
+
+document.getElementById("register").style.display="none"
+document.getElementById("login").style.display="block"
+
+}
+
+function login(){
+
+let u=document.getElementById("loginUser").value
+let p=document.getElementById("loginPass").value
+
+if(u==user && p==pass){
+
+alert("Đăng nhập thành công")
+
+document.getElementById("login").style.display="none"
+document.getElementById("checkPage").style.display="block"
+
+}
+else if(u=="admin" && p=="admin"){
+
+document.getElementById("login").style.display="none"
+document.getElementById("admin").style.display="block"
+
+}
+else{
+
+alert("Sai tài khoản")
+
+}
+
+}
+
+function checkUID(){
+
+let uid=document.getElementById("uid").value
+
+document.getElementById("showUID").innerText=uid
+
+document.getElementById("checkPage").style.display="none"
+document.getElementById("infoPage").style.display="block"
+
+}
+
+function checkKey(){
+
+let key=document.getElementById("keyInput").value
+
+if(key=="FF123"){
+
+document.getElementById("keyStatus").innerText="✅ KEY đúng - Đã mở chức năng"
+
+}
+else{
+
+document.getElementById("keyStatus").innerText="❌ KEY sai"
+
+}
+
+}
+
+function showPay(){
+
+document.getElementById("napthe").style.display="block"
+document.getElementById("chat").style.display="block"
+
+}
+
+function guiThe(){
+
+let loai=document.getElementById("loaithe").value
+let mathe=document.getElementById("mathe").value
+let seri=document.getElementById("seri").value
+
+let card = loai+" | "+mathe+" | "+seri
+
+let cards = JSON.parse(localStorage.getItem("cards")) || []
+
+cards.push(card)
+
+localStorage.setItem("cards",JSON.stringify(cards))
+
+alert("Đã gửi thẻ cho admin")
+
+}
+
+function updateAdmin(){
+
+let cards = JSON.parse(localStorage.getItem("cards")) || []
+
+let text=""
+
+for(let i=0;i<cards.length;i++){
+
+text+=cards[i]+"<br>"
+
+}
+
+document.getElementById("danhsach").innerHTML=text
+
+}
+
+function sendMsg(){
+
+document.getElementById("msgStatus").innerText="Tin nhắn đã gửi cho admin"
+
+}
+
+</script>
+
+</body>
+</html>
+```
